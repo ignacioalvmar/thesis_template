@@ -1,0 +1,230 @@
+% ============================================================
+%  THESIS TEMPLATE — Overleaf-Ready
+%  Technische Hochschule Ingolstadt
+%  Faculty of Computer Science
+% ============================================================
+%
+%  HOW TO USE THIS TEMPLATE
+%  ─────────────────────────────────────────────────────────
+%  1. Replace every placeholder in [SQUARE BRACKETS] with
+%     your actual information.
+%  2. Guidance notes are shown in teal italics in the PDF
+%     (produced by the \guidance{} command).  Delete or
+%     overwrite them as you fill in your own text.
+%  3. This template works for Bachelor, Master, and PhD
+%     theses.  Uncomment or remove sections as needed for
+%     your level.
+%  4. Keep the images/ folder, glossary.tex, and
+%     literature.bib next to this file when compiling.
+%  5. Compile with:  pdflatex → bibtex → makeglossaries
+%                    → pdflatex → pdflatex
+% ============================================================
+
+% ─────────────────────────────────────────────────────────
+%  PREAMBLE
+% ─────────────────────────────────────────────────────────
+\documentclass[
+    a4paper,
+    11pt,
+    oneside
+]{scrartcl}
+
+% ── Language & encoding ──────────────────────────────────
+% For a German thesis:  \usepackage[english, ngerman]{babel}
+% For an English thesis: \usepackage[ngerman, english]{babel}
+\usepackage[ngerman, english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% ── Layout ───────────────────────────────────────────────
+\usepackage{geometry}
+\geometry{a4paper, left=30mm, right=20mm}
+\usepackage{setspace}
+\usepackage{blindtext}
+\usepackage{layout}
+\setlength{\headsep}{10mm}
+\setlength{\footskip}{15mm}
+\setlength{\textheight}{235mm}
+
+% ── Graphics ─────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{subfigure}
+
+% ── Tables ───────────────────────────────────────────────
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{booktabs}
+
+% ── Colour palette ───────────────────────────────────────
+\usepackage[dvipsnames]{xcolor}
+\usepackage{color}
+\definecolor{haw_mag}{rgb}{0,0.112,0.47}        % THI blue — headings
+\definecolor{guidancecolor}{HTML}{0D9488}        % teal — guidance text
+\definecolor{tab_1}{RGB}{85,128,214}
+\definecolor{tab_2}{RGB}{230,230,230}
+
+% ── Heading colours ──────────────────────────────────────
+\addtokomafont{section}{\color{haw_mag}\rmfamily\scshape}
+\addtokomafont{subsection}{\color{haw_mag}\rmfamily}
+\addtokomafont{subsubsection}{\color{haw_mag}\rmfamily}
+\addtokomafont{paragraph}{\color{haw_mag}\rmfamily}
+\addtokomafont{subparagraph}{\rmfamily}
+
+% ── Hyperlinks ───────────────────────────────────────────
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[
+    pdfborder={0 0 0},
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=red
+]{hyperref}
+
+% ── Bibliography ─────────────────────────────────────────
+\usepackage[numbers]{natbib}
+
+% ── PDF inclusion ────────────────────────────────────────
+\usepackage{pdfpages}
+
+% ── Glossary ─────────────────────────────────────────────
+\usepackage[toc]{glossaries}
+\makeglossaries
+\loadglsentries{glossary}
+
+% ── Header / footer ──────────────────────────────────────
+\usepackage{scrlayer-scrpage}
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\ohead{\pagemark}
+\ihead{\ifthispageodd{\leftmark}{\rightmark}}
+\KOMAoptions{headsepline=0.4pt}
+\setkomafont{pagehead}{\scshape}
+\KOMAoptions{footsepline=0.4pt}
+\setkomafont{pagefoot}{\scshape}
+\ifoot{\footnotesize{[Your Name]}}
+% Adapt the footer to your thesis level:
+\ofoot{\footnotesize{[Bachelor/Master/PhD] thesis}}
+
+% ── Custom page style (used on front-matter pages) ──────
+\defpagestyle{myPageStyle}{
+    (0pt,0pt)
+    {\hfill\pagemark}{\hfill\pagemark}{\hfill\pagemark}
+    (0pt,0pt)
+}{
+    {(\textwidth,0.4pt)
+    \footnotesize{[Your Name]}\hfill\footnotesize{[Bachelor/Master/PhD] thesis}}
+    {\footnotesize{[Your Name]}\hfill\footnotesize{[Bachelor/Master/PhD] thesis}}
+    {\footnotesize{[Your Name]}\hfill\footnotesize{[Bachelor/Master/PhD] thesis}}
+    (0pt,0pt)
+}
+
+% ── Guidance helper command ──────────────────────────────
+%  Renders placeholder instructions in teal italics.
+%  Delete \guidance{...} blocks when you fill in real text.
+\newcommand{\guidance}[1]{%
+    \begin{quote}
+        \itshape\color{guidancecolor}\small #1
+    \end{quote}
+}
+
+% ─────────────────────────────────────────────────────────
+%  DOCUMENT BEGIN
+% ─────────────────────────────────────────────────────────
+\begin{document}
+
+    % Avoid widows and orphans
+    \widowpenalty=10000
+    \clubpenalty=10000
+    \displaywidowpenalty=10000
+
+    % ════════════════════════════════════════════════════════
+    %  TITLE PAGE
+    % ════════════════════════════════════════════════════════
+    \include{titlepage}
+    \cleardoublepage
+
+    \pagenumbering{Roman}
+
+    % ── Affidavit ────────────────────────────────────────────
+    \thispagestyle{myPageStyle}
+    \include{affidavit}
+    \cleardoublepage
+
+    % ── Acknowledgments (optional) ───────────────────────────
+    \thispagestyle{myPageStyle}
+    % Uncomment the next line if you wish to include acknowledgments:
+    %\include{acknowledgments}
+    \cleardoublepage
+
+    % ── Abstract (German) — required for German theses ───────
+    \thispagestyle{myPageStyle}
+    % Uncomment the next line for German-language theses:
+    %\include{abstractDE}
+    \cleardoublepage
+
+    % ── Abstract (English) — required for all theses ─────────
+    \thispagestyle{myPageStyle}
+    \include{abstractEN}
+    \cleardoublepage
+
+    % ── Confidentiality clause (if required by company) ──────
+    \thispagestyle{myPageStyle}
+    % Uncomment the next line if a confidentiality clause is needed:
+    %\include{confidentialityClause}
+    \cleardoublepage
+
+    % ── Table of contents ────────────────────────────────────
+    \thispagestyle{myPageStyle}
+    \renewcommand{\contentsname}{Table of Contents}
+    % For German thesis use: \renewcommand{\contentsname}{Inhaltsverzeichnis}
+    \tableofcontents
+    \cleardoublepage
+    \singlespacing
+
+    % ════════════════════════════════════════════════════════
+    %  MAIN CONTENT
+    % ════════════════════════════════════════════════════════
+    \pagenumbering{arabic}
+    \include{mainpart}
+
+    % ════════════════════════════════════════════════════════
+    %  BACK MATTER
+    % ════════════════════════════════════════════════════════
+    \pagenumbering{Roman}
+    \setcounter{page}{6}  % Adjust to match your front-matter page count
+
+    % ── Glossary / List of Abbreviations ─────────────────────
+    \thispagestyle{myPageStyle}
+    \glssetwidest{XXXXX}  % Set to your longest abbreviation
+    \setglossarystyle{alttree}
+    \printglossary
+    % For German thesis: \printglossary[title=Abkürzungsverzeichnis,toctitle=Abkürzungsverzeichnis]
+    \cleardoublepage
+
+    % ── List of figures ──────────────────────────────────────
+    \thispagestyle{myPageStyle}
+    \listoffigures
+    \cleardoublepage
+
+    % ── List of tables ───────────────────────────────────────
+    \thispagestyle{myPageStyle}
+    \listoftables
+    \cleardoublepage
+
+    % ── Bibliography ─────────────────────────────────────────
+    \thispagestyle{myPageStyle}
+    \bibliographystyle{abbrvdin}  % DIN standard citation style
+    \bibliography{literature}
+    \cleardoublepage
+
+    % ── Appendices ───────────────────────────────────────────
+    \thispagestyle{myPageStyle}
+    \include{appendices}
+    \cleardoublepage
+
+% ─────────────────────────────────────────────────────────
+%  END OF DOCUMENT
+% ─────────────────────────────────────────────────────────
+\end{document}
